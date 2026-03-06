@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>طريقة العمل — Effects Dental Lab</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Tajawal:wght@200;300;400;500;700;800&display=swap');
+:root{--black:#080808;--black2:#0f0f0f;--black3:#161616;--white:#f0ebe0;--white2:rgba(240,235,224,0.6);--white3:rgba(240,235,224,0.25);--red:#C41E2A;--red-bright:#E8283A;--red-glow:rgba(196,30,42,0.15);--red-line:rgba(196,30,42,0.3);--ease:cubic-bezier(0.19,1,0.22,1);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Tajawal',sans-serif;overflow-x:hidden;cursor:none;}
+body.en{font-family:'DM Mono',monospace;}
+#cursor-outer{position:fixed;z-index:9999;pointer-events:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(196,30,42,0.5);transform:translate(-50%,-50%);transition:width .4s var(--ease),height .4s var(--ease),background .3s;mix-blend-mode:difference;}
+#cursor-dot{position:fixed;z-index:10000;pointer-events:none;width:6px;height:6px;border-radius:50%;background:var(--red-bright);transform:translate(-50%,-50%);}
+nav{position:fixed;top:0;left:0;right:0;z-index:800;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 56px;background:rgba(8,8,8,0.92);backdrop-filter:blur(24px);border-bottom:1px solid rgba(240,235,224,0.06);transition:height .35s var(--ease),background .3s;}
+nav.compact{height:58px;background:rgba(8,8,8,0.98);}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;cursor:none;}
+.nav-logo img{width:42px;height:42px;object-fit:contain;}
+.logo-type{display:flex;flex-direction:column;}
+.logo-type strong{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--white);letter-spacing:2px;line-height:1;}
+.logo-type span{font-family:'DM Mono',monospace;font-size:0.48rem;letter-spacing:4px;color:var(--red);text-transform:uppercase;}
+.nav-links{display:flex;list-style:none;gap:0;}
+.nav-links a{display:block;padding:0 16px;font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--white2);text-decoration:none;cursor:none;transition:color .25s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-1px;left:16px;right:16px;height:1px;background:var(--red);transform:scaleX(0);transition:transform .3s var(--ease);transform-origin:left;}
+body[dir="rtl"] .nav-links a::after{transform-origin:right;}
+.nav-links a:hover,.nav-links a.active{color:var(--white);}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);}
+.nav-right{display:flex;align-items:center;gap:14px;}
+.lang-toggle{background:transparent;border:1px solid rgba(240,235,224,0.15);color:var(--white2);padding:6px 14px;font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;cursor:none;transition:all .25s;}
+.lang-toggle:hover{border-color:var(--red);color:var(--red-bright);}
+.cta-btn{background:var(--red);color:var(--white);padding:9px 24px;font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:none;transition:background .25s,transform .25s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);}
+.cta-btn:hover{background:var(--red-bright);transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:6px;}
+.hamburger span{display:block;width:22px;height:1px;background:var(--white);transition:all .3s;}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px);}
+.mobile-menu{position:fixed;inset:0;z-index:750;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;opacity:0;visibility:hidden;transition:all .4s var(--ease);}
+.mobile-menu.open{opacity:1;visibility:visible;}
+.mobile-menu a{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--white2);text-decoration:none;cursor:none;transition:color .25s,transform .25s;letter-spacing:2px;}
+.mobile-menu a:hover{color:var(--white);}
+footer{background:var(--black2);border-top:1px solid rgba(240,235,224,0.06);padding:72px 56px 32px;}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:56px;padding-bottom:48px;border-bottom:1px solid rgba(240,235,224,0.06);}
+.footer-brand .f-logo-row{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.footer-brand .f-logo-row img{width:44px;height:44px;object-fit:contain;}
+.footer-brand .f-logo-row span{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;letter-spacing:2px;}
+.footer-brand p{font-size:.88rem;color:var(--white3);line-height:1.9;max-width:280px;margin-bottom:24px;}
+.social-links{display:flex;gap:10px;}
+.social-links a{width:36px;height:36px;border:1px solid rgba(240,235,224,0.1);display:grid;place-items:center;color:var(--white3);text-decoration:none;cursor:none;transition:all .25s;}
+.social-links a:hover{border-color:var(--red);color:var(--red-bright);}
+.social-links svg{width:15px;height:15px;}
+.f-col h4{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:20px;}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.f-col a{font-size:.88rem;color:var(--white3);text-decoration:none;cursor:none;transition:color .25s;display:block;}
+.f-col a:hover{color:var(--white);}
+.f-contact-item{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;font-size:.85rem;color:var(--white3);}
+.f-contact-item svg{width:14px;height:14px;flex-shrink:0;margin-top:3px;stroke:var(--red);}
+.f-contact-item a{color:var(--white3);text-decoration:none;cursor:none;}
+.f-contact-item a:hover{color:var(--red-bright);}
+.footer-bottom{padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.footer-bottom span{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:1.5px;color:var(--white3);text-transform:uppercase;}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .75s var(--ease),transform .75s var(--ease);}
+.reveal.d1{transition-delay:.1s;}.reveal.d2{transition-delay:.2s;}.reveal.d3{transition-delay:.3s;}.reveal.d4{transition-delay:.4s;}.reveal.d5{transition-delay:.5s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.section-eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:14px;}
+.section-eyebrow::before{content:'';width:24px;height:1px;background:var(--red);}
+body[dir="rtl"] .section-eyebrow::before{display:none;}
+body[dir="rtl"] .section-eyebrow::after{content:'';width:24px;height:1px;background:var(--red);}
+h2.display{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300;line-height:1.1;color:var(--white);}
+h2.display em{font-style:italic;color:var(--red);}
+.divider-line{width:48px;height:1px;background:var(--red);margin:20px 0 32px;}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:var(--white);padding:13px 32px;font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:none;transition:background .25s,transform .25s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);border:none;}
+.btn-primary:hover{background:var(--red-bright);transform:translateY(-2px);}
+.btn-primary svg{width:14px;height:14px;}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--white2);padding:13px 32px;border:1px solid rgba(240,235,224,0.2);font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:none;transition:all .25s;}
+.btn-ghost:hover{border-color:var(--red);color:var(--white);background:var(--red-glow);}
+#scrollTop{position:fixed;bottom:32px;right:32px;z-index:700;width:44px;height:44px;background:var(--red);border:none;cursor:none;color:var(--white);display:grid;place-items:center;opacity:0;transition:opacity .3s,transform .3s;transform:translateY(10px);clip-path:polygon(50% 0%,100% 40%,80% 40%,80% 100%,20% 100%,20% 40%,0% 40%);}
+body[dir="rtl"] #scrollTop{right:auto;left:32px;}
+#scrollTop.show{opacity:1;transform:translateY(0);}
+#scrollTop svg{width:18px;height:18px;}
+.page-hero{padding-top:70px;min-height:62vh;position:relative;display:flex;align-items:flex-end;overflow:hidden;}
+.page-hero-bg{position:absolute;inset:0;}
+.page-hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.18) saturate(.3) contrast(1.1);}
+.page-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--black) 28%,transparent 75%),linear-gradient(105deg,rgba(8,8,8,0.96) 35%,transparent 65%);}
+.page-hero-inner{position:relative;z-index:2;padding:0 56px 72px;width:100%;}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--white3);margin-bottom:16px;}
+.breadcrumb a{color:var(--red);text-decoration:none;cursor:none;}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8vw,7.5rem);font-weight:300;line-height:.95;color:var(--white);}
+.page-title em{font-style:italic;color:var(--red);}
+.page-title .ghost-line{display:block;font-size:.5em;-webkit-text-stroke:1px rgba(240,235,224,0.15);color:transparent;}
+@media(max-width:960px){nav{padding:0 24px;}.nav-links,.cta-btn{display:none;}.hamburger{display:flex;}footer{padding:56px 24px 24px;}.footer-grid{grid-template-columns:1fr 1fr;gap:36px;}.footer-brand{grid-column:1/-1;}.footer-bottom{flex-direction:column;text-align:center;}.page-hero-inner{padding:0 24px 56px;}}
+@media(max-width:600px){.footer-grid{grid-template-columns:1fr;}}
+.process-intro{padding:80px 56px 56px;}
+.steps-section{padding:0 0 100px;}
+.step{display:grid;grid-template-columns:1fr 1fr;min-height:400px;position:relative;overflow:hidden;}
+.step:nth-child(even){direction:ltr;}
+body[dir="ltr"] .step:nth-child(even){direction:rtl;}
+.step-visual{position:relative;overflow:hidden;background:var(--black2);}
+.step-visual img{width:100%;height:100%;object-fit:cover;filter:brightness(.4) saturate(.4);transition:filter .5s;}
+.step:hover .step-visual img{filter:brightness(.5) saturate(.5);}
+.step-visual-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.step-big-num{font-family:'Cormorant Garamond',serif;font-size:12rem;font-weight:700;color:rgba(196,30,42,0.12);line-height:1;user-select:none;}
+.step-content{padding:60px 56px;display:flex;flex-direction:column;justify-content:center;background:var(--black);position:relative;}
+.step-content::before{content:'';position:absolute;top:0;bottom:0;right:0;width:2px;background:linear-gradient(to bottom,transparent,var(--red-line),transparent);}
+body[dir="ltr"] .step-content::before{right:auto;left:0;}
+.step:nth-child(even) .step-content::before{right:auto;left:0;}
+body[dir="ltr"] .step:nth-child(even) .step-content::before{right:0;left:auto;}
+.step-num{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--red);margin-bottom:14px;}
+.step-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:var(--white);line-height:1.2;margin-bottom:16px;}
+.step-desc{font-size:.9rem;color:var(--white2);line-height:1.9;margin-bottom:24px;}
+.step-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:2.5px;border:1px solid var(--red-line);color:var(--red);padding:4px 12px;text-transform:uppercase;}
+.guarantee-section{padding:80px 56px;background:var(--black2);border-top:1px solid rgba(240,235,224,.05);}
+.guarantee-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(240,235,224,.04);margin-top:56px;}
+.g-card{background:var(--black2);padding:40px 36px;text-align:center;transition:background .3s;}
+.g-card:hover{background:var(--black3);}
+.g-icon{font-size:2.2rem;display:block;margin-bottom:16px;}
+.g-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--white);margin-bottom:10px;}
+.g-desc{font-size:.85rem;color:var(--white3);line-height:1.75;}
+@media(max-width:960px){.process-intro,.guarantee-section{padding:72px 24px;}.step{grid-template-columns:1fr;}.step:nth-child(even){direction:inherit;}.step-visual{height:240px;}.step-content{padding:40px 24px;}.step-content::before{display:none;}.guarantee-grid{grid-template-columns:1fr;}}
+</style>
+</head><body>
+<div id="cursor-outer"></div><div id="cursor-dot"></div>
+<nav id="mainNav"><a href="index.html" class="nav-logo"><img src="data:image/jpeg;base64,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" alt="logo"/><div class="logo-type"><strong data-ar="إيفيكتس" data-en="EFFECTS">إيفيكتس</strong><span data-ar="معمل الأسنان" data-en="DENTAL LAB">معمل الأسنان</span></div></a><ul class="nav-links"><li><a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li><li><a href="about.html" data-ar="من نحن" data-en="About">من نحن</a></li><li><a href="services.html" data-ar="الخدمات" data-en="Services">الخدمات</a></li><li><a href="process.html" class="active" data-ar="طريقة العمل" data-en="Process">طريقة العمل</a></li><li><a href="gallery.html" data-ar="معرض الأعمال" data-en="Gallery">معرض الأعمال</a></li><li><a href="contact.html" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a></li></ul><div class="nav-right"><button class="lang-toggle" onclick="toggleLang()"><span id="langLabel">EN</span></button><a href="contact.html" class="cta-btn" data-ar="احجز الآن" data-en="Book Now">احجز الآن</a><button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button></div></nav><div class="mobile-menu" id="mobileMenu"><a href="index.html" data-ar="الرئيسية" data-en="Home" onclick="toggleMenu()">الرئيسية</a><a href="about.html" data-ar="من نحن" data-en="About" onclick="toggleMenu()">من نحن</a><a href="services.html" data-ar="الخدمات" data-en="Services" onclick="toggleMenu()">الخدمات</a><a href="process.html" data-ar="طريقة العمل" data-en="Process" onclick="toggleMenu()">طريقة العمل</a><a href="gallery.html" data-ar="معرض الأعمال" data-en="Gallery" onclick="toggleMenu()">معرض الأعمال</a><a href="contact.html" data-ar="تواصل معنا" data-en="Contact" onclick="toggleMenu()">تواصل معنا</a></div>
+
+<main>
+  <div class="page-hero">
+    <div class="page-hero-bg"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1400&q=80" alt="Process"/></div>
+    <div class="page-hero-inner">
+      <div class="breadcrumb reveal"><a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a><span>›</span><span data-ar="طريقة العمل" data-en="Process">طريقة العمل</span></div>
+      <h1 class="page-title reveal d1"><span class="ghost-line" data-ar="كيف نعمل" data-en="How We Work">كيف نعمل</span><em data-ar="خطوة بخطوة" data-en="Step by Step">خطوة بخطوة</em></h1>
+    </div>
+  </div>
+  <div class="process-intro">
+    <div class="section-eyebrow reveal" data-ar="منهجيتنا" data-en="Our Methodology">منهجيتنا</div>
+    <h2 class="display reveal d1"><span data-ar="عملية مُتقَنة" data-en="A Refined">عملية مُتقَنة</span><br><em data-ar="من البداية للنهاية" data-en="Process">من البداية للنهاية</em></h2>
+    <div class="divider-line reveal d2"></div>
+    <p class="reveal d2" style="font-size:.95rem;color:var(--white2);max-width:580px;line-height:1.9;" data-ar="كل تركيبة تمر بست مراحل دقيقة تحت إشراف خبرائنا لضمان أعلى جودة في كل مرة." data-en="Every restoration goes through six precise stages under our experts' supervision to ensure the highest quality every time.">كل تركيبة تمر بست مراحل دقيقة تحت إشراف خبرائنا لضمان أعلى جودة في كل مرة.</p>
+  </div>
+  <div class="steps-section"><div class="step reveal">
+      <div class="step-visual"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=700&q=80" alt="Step 1"/><div class="step-visual-overlay"><span class="step-big-num">1</span></div></div>
+      <div class="step-content">
+        <div class="step-num" data-ar="الخطوة ٠١" data-en="STEP 01">الخطوة ٠١</div>
+        <div class="step-title" data-ar="استلام البصمة والموديل" data-en="Receive Impression & Model">استلام البصمة والموديل</div>
+        <div class="step-desc" data-ar="نستلم البصمة أو الموديل الرقمي من عيادتك ونسجله في نظامنا فور وصوله مع تأكيد الاستلام وتحديد تاريخ التسليم." data-en="We receive the impression or digital model from your clinic and log it in our system immediately with delivery confirmation.">نستلم البصمة أو الموديل الرقمي من عيادتك ونسجله في نظامنا فور وصوله مع تأكيد الاستلام وتحديد تاريخ التسليم.</div>
+        <span class="step-tag">INTAKE</span>
+      </div>
+    </div><div class="step reveal">
+      <div class="step-visual"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=700&q=80" alt="Step 2"/><div class="step-visual-overlay"><span class="step-big-num">2</span></div></div>
+      <div class="step-content">
+        <div class="step-num" data-ar="الخطوة ٠٢" data-en="STEP 02">الخطوة ٠٢</div>
+        <div class="step-title" data-ar="التصميم الرقمي CAD" data-en="Digital CAD Design">التصميم الرقمي CAD</div>
+        <div class="step-desc" data-ar="يقوم فريقنا المتخصص بتصميم التركيبة رقمياً بدقة ميكرونية مع مراجعة كاملة قبل الانتقال لمرحلة التصنيع." data-en="Our specialized team digitally designs the restoration with micron precision with full review before moving to manufacturing.">يقوم فريقنا المتخصص بتصميم التركيبة رقمياً بدقة ميكرونية مع مراجعة كاملة قبل الانتقال لمرحلة التصنيع.</div>
+        <span class="step-tag">CAD DESIGN</span>
+      </div>
+    </div><div class="step reveal">
+      <div class="step-visual"><img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=700&q=80" alt="Step 3"/><div class="step-visual-overlay"><span class="step-big-num">3</span></div></div>
+      <div class="step-content">
+        <div class="step-num" data-ar="الخطوة ٠٣" data-en="STEP 03">الخطوة ٠٣</div>
+        <div class="step-title" data-ar="التصنيع CAM المتقدم" data-en="Advanced CAM Manufacturing">التصنيع CAM المتقدم</div>
+        <div class="step-desc" data-ar="تُصنَّع التركيبة بأحدث مطاحن الزيركونيا والسيراميك بدقة لا تُضاهى وتُشكَّل وفق مواصفات تصميمها تماماً." data-en="The restoration is milled using the latest zirconia and ceramic mills with unmatched precision, shaped exactly to its design specifications.">تُصنَّع التركيبة بأحدث مطاحن الزيركونيا والسيراميك بدقة لا تُضاهى وتُشكَّل وفق مواصفات تصميمها تماماً.</div>
+        <span class="step-tag">CAM MILLING</span>
+      </div>
+    </div><div class="step reveal">
+      <div class="step-visual"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=700&q=80" alt="Step 4"/><div class="step-visual-overlay"><span class="step-big-num">4</span></div></div>
+      <div class="step-content">
+        <div class="step-num" data-ar="الخطوة ٠٤" data-en="STEP 04">الخطوة ٠٤</div>
+        <div class="step-title" data-ar="التلوين والتشطيب الفني" data-en="Artistic Coloring & Finishing">التلوين والتشطيب الفني</div>
+        <div class="step-desc" data-ar="يتم التلوين الطبقي بألوان طبيعية متدرجة تحاكي الأسنان الحقيقية، ثم التشطيب اليدوي المتقن لإضفاء اللمسة الأخيرة." data-en="Layered coloring is applied with natural gradients mimicking real teeth, followed by expert hand finishing for the final touch.">يتم التلوين الطبقي بألوان طبيعية متدرجة تحاكي الأسنان الحقيقية، ثم التشطيب اليدوي المتقن لإضفاء اللمسة الأخيرة.</div>
+        <span class="step-tag">FINISHING</span>
+      </div>
+    </div><div class="step reveal">
+      <div class="step-visual"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700&q=80" alt="Step 5"/><div class="step-visual-overlay"><span class="step-big-num">5</span></div></div>
+      <div class="step-content">
+        <div class="step-num" data-ar="الخطوة ٠٥" data-en="STEP 05">الخطوة ٠٥</div>
+        <div class="step-title" data-ar="مراقبة الجودة الصارمة" data-en="Strict Quality Control">مراقبة الجودة الصارمة</div>
+        <div class="step-desc" data-ar="كل قطعة تمر بفحص شامل متعدد المراحل — الأبعاد، اللون، الانطباق، والسطح — قبل الموافقة على التسليم." data-en="Every piece undergoes comprehensive multi-stage inspection — dimensions, color, fit, and surface — before delivery approval.">كل قطعة تمر بفحص شامل متعدد المراحل — الأبعاد، اللون، الانطباق، والسطح — قبل الموافقة على التسليم.</div>
+        <span class="step-tag">QC CHECK</span>
+      </div>
+    </div><div class="step reveal">
+      <div class="step-visual"><img src="https://images.unsplash.com/photo-1629909615957-be38d48fbbe4?w=700&q=80" alt="Step 6"/><div class="step-visual-overlay"><span class="step-big-num">6</span></div></div>
+      <div class="step-content">
+        <div class="step-num" data-ar="الخطوة ٠٦" data-en="STEP 06">الخطوة ٠٦</div>
+        <div class="step-title" data-ar="التسليم في الموعد" data-en="On-Time Delivery">التسليم في الموعد</div>
+        <div class="step-desc" data-ar="نلتزم بموعد التسليم المتفق عليه مع خدمة الدليفري المباشر لعيادتك. التزامنا بالوقت ليس وعداً — بل سياسة." data-en="We commit to the agreed delivery date with direct delivery service to your clinic. Our time commitment isn't a promise — it's a policy.">نلتزم بموعد التسليم المتفق عليه مع خدمة الدليفري المباشر لعيادتك. التزامنا بالوقت ليس وعداً — بل سياسة.</div>
+        <span class="step-tag">DELIVERY</span>
+      </div>
+    </div></div>
+  <section class="guarantee-section">
+    <div class="section-eyebrow reveal" data-ar="ضماناتنا" data-en="Our Guarantees">ضماناتنا</div>
+    <h2 class="display reveal d1"><em data-ar="نضمن لك" data-en="We Guarantee">نضمن لك</em></h2>
+    <div class="guarantee-grid">
+      <div class="g-card reveal"><span class="g-icon">⚡</span><div class="g-title" data-ar="٣–٥ أيام تسليم" data-en="3–5 Day Delivery">٣–٥ أيام تسليم</div><div class="g-desc" data-ar="نلتزم بالموعد في معظم الحالات، مع الدليفري المباشر لعيادتك" data-en="We commit to the timeline in most cases, with direct delivery to your clinic">نلتزم بالموعد في معظم الحالات، مع الدليفري المباشر لعيادتك</div></div>
+      <div class="g-card reveal d1"><span class="g-icon">🛡️</span><div class="g-title" data-ar="ضمان ١٠٠٪" data-en="100% Guarantee">ضمان ١٠٠٪</div><div class="g-desc" data-ar="ضمان شامل على كل قطعة — أي خلل نُصلحه أو نُعيد تصنيعه بدون أي تكلفة إضافية" data-en="Comprehensive guarantee on every piece — any defect we fix or remanufacture at no extra cost">ضمان شامل على كل قطعة — أي خلل نُصلحه أو نُعيد تصنيعه بدون أي تكلفة إضافية</div></div>
+      <div class="g-card reveal d2"><span class="g-icon">🔄</span><div class="g-title" data-ar="إعادة تصنيع مجانية" data-en="Free Remakes">إعادة تصنيع مجانية</div><div class="g-desc" data-ar="إذا لم تُناسب التركيبة مريضك لأي سبب يعود لتصنيعنا — نُعيد التصنيع مجاناً وبأولوية قصوى" data-en="If the restoration doesn't fit your patient for any manufacturing-related reason — we remake it free and with top priority">إذا لم تُناسب التركيبة مريضك لأي سبب يعود لتصنيعنا — نُعيد التصنيع مجاناً وبأولوية قصوى</div></div>
+    </div>
+    <div style="text-align:center;margin-top:44px" class="reveal d3">
+      <a href="contact.html" class="btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg><span data-ar="ابدأ شراكتك معنا" data-en="Start Your Partnership">ابدأ شراكتك معنا</span></a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="footer-grid"><div class="footer-brand"><div class="f-logo-row"><img src="data:image/jpeg;base64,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" alt="logo"/><span data-ar="إيفيكتس" data-en="EFFECTS">إيفيكتس</span></div><p data-ar="معمل أسنان متخصص في الرياض يقدم تركيبات سنية استثنائية." data-en="A specialized dental lab in Riyadh delivering exceptional prosthetics.">معمل أسنان متخصص في الرياض يقدم تركيبات سنية استثنائية.</p><div class="social-links"><a href="https://www.instagram.com/effectslab.sa/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a><a href="https://www.facebook.com/p/Effect-dental-lab-61552054356573/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="https://wa.me/966550059234" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a></div></div><div class="f-col"><h4 data-ar="روابط سريعة" data-en="Quick Links">روابط سريعة</h4><ul><li><a href="about.html" data-ar="من نحن" data-en="About">من نحن</a></li><li><a href="services.html" data-ar="الخدمات" data-en="Services">الخدمات</a></li><li><a href="process.html" data-ar="طريقة العمل" data-en="Process">طريقة العمل</a></li><li><a href="gallery.html" data-ar="معرض الأعمال" data-en="Gallery">معرض الأعمال</a></li><li><a href="contact.html" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a></li></ul></div><div class="f-col"><h4 data-ar="خدماتنا" data-en="Services">خدماتنا</h4><ul><li><a href="services.html" data-ar="تيجان وجسور" data-en="Crowns">تيجان وجسور</a></li><li><a href="services.html" data-ar="زيركونيا" data-en="Zirconia">زيركونيا</a></li><li><a href="services.html" data-ar="قشور تجميلية" data-en="Veneers">قشور تجميلية</a></li><li><a href="services.html" data-ar="زراعة" data-en="Implants">زراعة</a></li></ul></div><div class="f-col"><h4 data-ar="تواصل معنا" data-en="Contact">تواصل معنا</h4><div class="f-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" stroke="currentColor"/></svg><a href="tel:0550059234">0550059234</a></div><div class="f-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-ar="الرياض، السعودية" data-en="Riyadh, KSA">الرياض، السعودية</span></div></div></div><div class="footer-bottom"><span data-ar="© ٢٠٢٥ معمل إيفيكتس" data-en="© 2025 Effects Dental Lab">© ٢٠٢٥ معمل إيفيكتس</span><span data-ar="جميع الحقوق محفوظة" data-en="All Rights Reserved">جميع الحقوق محفوظة</span></div></footer>
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></button>
+<script>
+const cO=document.getElementById('cursor-outer'),cD=document.getElementById('cursor-dot');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cD.style.left=mx+'px';cD.style.top=my+'px';});
+(function loop(){cx+=(mx-cx)*0.1;cy+=(my-cy)*0.1;cO.style.left=cx+'px';cO.style.top=cy+'px';requestAnimationFrame(loop);})();
+window.addEventListener('scroll',()=>{document.getElementById('mainNav').classList.toggle('compact',scrollY>60);document.getElementById('scrollTop').classList.toggle('show',scrollY>400);checkReveal();});
+function checkReveal(){document.querySelectorAll('.reveal:not(.visible)').forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight*0.9)el.classList.add('visible');});}
+document.addEventListener('DOMContentLoaded',()=>{checkReveal();});
+function toggleMenu(){const m=document.getElementById('mobileMenu'),h=document.getElementById('hamburger');m.classList.toggle('open');h.classList.toggle('open');}
+let currentLang=localStorage.getItem('edl-lang')||'ar';
+function applyLang(l){currentLang=l;localStorage.setItem('edl-lang',l);document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.body.classList.toggle('en',l!=='ar');document.querySelectorAll('[data-ar]').forEach(el=>{const v=el.getAttribute('data-'+l);if(v!==null)el.innerHTML=v;});document.querySelectorAll('[data-ar-ph]').forEach(el=>{el.placeholder=el.getAttribute('data-'+l+'-ph')||'';});document.getElementById('langLabel').textContent=l==='ar'?'EN':'عر';}
+function toggleLang(){applyLang(currentLang==='ar'?'en':'ar');}
+document.addEventListener('DOMContentLoaded',()=>applyLang(currentLang));
+</script>
+</body></html>
